@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2027 조합원 설문</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&amp;family=Noto+Sans+KR:wght@400;500;700;900&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap">
+<style>
+:root{
+  --bg:#f3f4f7; --surface:#ffffff; --ink:#151a2e; --muted:#5a6078;
+  --line:#d9dce6; --navy:#1d2a5c; --tape:#f2b417; --tape-ink:#1d1a10; --red:#c8322b; --ok:#e6f4ea; --ok-ink:#14532d;
+  --display:"Black Han Sans","Noto Sans KR",system-ui,sans-serif;
+  --body:"Noto Sans KR",system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#10131f; --surface:#181c2c; --ink:#eef0f7; --muted:#a3a9c2;
+  --line:#2c3250; --navy:#2f3f86; --tape:#f5c23a; --red:#e5574f; --ok:#16351f; --ok-ink:#bfe8c9; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10131f; --surface:#181c2c; --ink:#eef0f7; --muted:#a3a9c2;
+  --line:#2c3250; --navy:#2f3f86; --tape:#f5c23a; --red:#e5574f; --ok:#16351f; --ok-ink:#bfe8c9; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;word-break:keep-all}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 0 max(16px,env(safe-area-inset-right,0px))}
+.top{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:10px}
+.top a{color:#fff;font-weight:700;text-decoration:none;font-size:.9rem}
+.top b{font-family:var(--display);font-weight:400;font-size:1.05rem}
+.bar{height:5px;background:rgba(255,255,255,.2)}.bar i{display:block;height:100%;width:0;background:var(--tape);transition:width .2s}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(1.9rem,7vw,2.6rem);line-height:1.15;margin:26px 0 8px}
+.lead{color:var(--muted);margin:0 0 14px}
+.due{display:inline-block;font-family:var(--mono);font-weight:600;background:var(--tape);color:var(--tape-ink);padding:4px 10px;border-radius:4px;font-size:.88rem}
+.note{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--tape);border-radius:6px;padding:12px 14px;margin:16px 0;font-size:.93rem;color:var(--muted)}
+.note b{color:var(--ink)}
+.part{font-family:var(--display);font-weight:400;font-size:1.35rem;margin:32px 0 6px;padding-bottom:6px;border-bottom:3px solid var(--ink)}
+.part small{display:block;font-family:var(--body);font-size:.85rem;color:var(--muted);margin-top:4px}
+.part.key{color:var(--red);border-color:var(--red)}
+fieldset{border:1px solid var(--line);background:var(--surface);border-radius:8px;margin:12px 0;padding:14px 14px 10px;min-width:0}
+fieldset.miss{border:2px solid var(--red)}
+legend{font-weight:900;padding:0 4px;font-size:1.02rem;line-height:1.4;float:left;width:100%;margin-bottom:8px}
+legend .n{color:var(--red);font-family:var(--mono);margin-right:4px}
+legend em{font-style:normal;font-weight:500;color:var(--muted);font-size:.85rem;margin-left:4px}
+.help{clear:both;font-size:.85rem;color:var(--muted);margin:-2px 0 8px}
+.opts{clear:both;display:grid;gap:6px}
+.opts label{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border:1.5px solid var(--line);border-radius:6px;cursor:pointer;min-height:48px;background:var(--bg)}
+.opts input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--navy)}
+.opts label:has(input:checked){border-color:var(--navy);background:color-mix(in srgb,var(--navy) 10%,var(--surface));font-weight:700}
+textarea{width:100%;min-height:110px;font:inherit;padding:10px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);clear:both;display:block}
+.btn{display:block;width:100%;text-align:center;font:inherit;font-weight:900;font-size:1.08rem;padding:15px 18px;border-radius:8px;border:2px solid var(--ink);background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none;margin-top:10px}
+.btn.go{background:var(--red);border-color:var(--red);color:#fff}
+.btn.sms{background:var(--tape);border-color:var(--tape);color:var(--tape-ink)}
+.err{color:var(--red);font-weight:700;min-height:1.4em;margin:10px 0 0}
+#done{display:none;margin:26px 0}
+#done.show{display:block}
+.okbox{background:var(--ok);color:var(--ok-ink);border-radius:8px;padding:16px;font-weight:700}
+.code{font-family:var(--mono);font-size:1.05rem;background:var(--surface);color:var(--ink);border:2px dashed var(--ink);border-radius:6px;padding:12px;margin:12px 0;overflow-wrap:anywhere;user-select:all}
+ol.how{padding-left:1.3em;margin:10px 0}
+footer{color:var(--muted);font-size:.85rem;padding:30px 0 50px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap"><a href="index.html#survey">← 홈페이지</a><b>2027 조합원 설문</b><span id="cnt" style="font-family:var(--mono);font-size:.85rem">0/15</span></div>
+  <div class="bar"><i id="bar"></i></div>
+</header>
+<main class="wrap">
+  <h1>2027년, 수수료를<br>단체협약으로 올립니다</h1>
+  <p class="lead">내년 수수료 협상과 지회 활동 계획을 조합원 목소리로 정합니다. 이름은 묻지 않고, 5분이면 끝납니다.</p>
+  <span class="due" id="due">12월 18일(금)까지</span>
+  <div class="note"><b>어떻게 쓰이나요?</b> 모인 결과는 2027년 롯데글로벌로지스 원청 본협상과 대리점 단체협약 요구안, 그리고 지회 사업계획을 만드는 데 씁니다. 홈페이지에는 전체 통계만 공개하고 개인별 답은 공개하지 않습니다.</div>
+
+  <form id="f" novalidate></form>
+  <p class="err" id="err" role="alert"></p>
+  <button class="btn go" type="button" id="submit">설문 완료하고 응답 코드 받기</button>
+
+  <section id="done" aria-live="polite">
+    <div class="okbox">✅ 응답이 만들어졌습니다. 마지막으로 아래 코드를 지회장에게 보내 주셔야 전체 결과에 들어갑니다.</div>
+    <div class="code" id="code"></div>
+    <a class="btn sms" id="sms" href="#">📱 문자로 지회장에게 바로 보내기</a>
+    <button class="btn" type="button" id="copy">📋 코드 복사하기 (카톡으로 보낼 때)</button>
+    <ol class="how">
+      <li>문자 버튼을 누르면 코드가 들어간 문자창이 열립니다. 그대로 보내기만 누르세요.</li>
+      <li>카톡으로 보내려면 코드를 복사해 지회장(김완 010-2032-1452)에게 붙여넣어 주세요.</li>
+      <li>같은 분이 다시 보내면 최신 답으로 바뀝니다.</li>
+    </ol>
+    <a class="btn" href="index.html#survey">결과 보러 홈페이지로</a>
+  </section>
+  <footer>전국택배노동조합 광주 롯데택배지회 · 문의 지회장 김완 010-2032-1452</footer>
+</main>
+<script>
+(function(){
+  var TEL='01020321452';
+  var DEADLINE=new Date('2026-12-18T23:59:59+09:00');
+  var PARTS={q1:['1. 나에 대해','통계용입니다. 누군지 알 수 없게 넓게 묶었습니다.'],q4:['2. 지금 내 수수료',''],q7:['3. 단체협약으로 하는 수수료 협상','이번 설문의 핵심입니다. 2027년 요구안이 여기서 나옵니다.'],q13:['4. 2027년 지회 활동',''],q16:['5. 하고 싶은 말','']};
+  var QS=[
+    {id:'q1',type:'one',t:'택배 경력',o:['1년 미만','1~3년','3~5년','5~10년','10년 이상']},
+    {id:'q2',type:'one',req:1,t:'노조 가입 여부',o:['조합원','비조합원','가입을 고민 중']},
+    {id:'q3',type:'one',t:'하루 평균 배송 물량',o:['200개 미만','200~249개','250~299개','300~349개','350개 이상']},
+    {id:'q4',type:'one',t:'지금 받는 건당 배송수수료 (평균)',o:['800원 미만','800~819원','820~849원','850원 이상','잘 모르겠다']},
+    {id:'q5',type:'one',req:1,t:'지금 수수료에 얼마나 만족하나요?',o:['매우 불만','불만','보통','만족','매우 만족']},
+    {id:'q6',type:'one',t:'정산서(공제 내역)를 확인하나요?',o:['매달 꼼꼼히 확인한다','대충 본다','봐도 잘 모르겠다','정산서를 제대로 받은 적 없다']},
+    {id:'q7',type:'one',req:1,t:'2027년 건당 수수료, 얼마나 올라야 하나요?',o:['30원 미만','30~49원','50~79원','80~99원','100원 이상']},
+    {id:'q8',type:'one',req:1,t:'수수료는 어디서 정해야 한다고 보나요?',h:'노란봉투법 이후 원청(롯데글로벌로지스)도 교섭 상대가 됐습니다.',o:['원청과 단체협약으로 전국 최저선을 정한다','대리점과 지회 단체협약으로 정한다','둘 다: 원청 최저선 + 대리점에서 추가','잘 모르겠다']},
+    {id:'q9',type:'multi',max:3,req:1,t:'단체협약에 꼭 넣어야 할 수수료 조항',h:'3개까지 고르세요.',o:['최저 수수료(하한선) 명시','물가·유가에 맞춘 매년 자동 인상','급지(지역 등급) 기준 공개·재조정','집화·반품 수수료 따로 인상','일요일·휴일 배송 할증','명절·성수기 특별수당','공제 항목 제한·정산서 공개 의무','합의 없는 수수료 인하 금지']},
+    {id:'q10',type:'one',t:'주 7일 배송 속에서 휴무와 수입, 무엇이 먼저인가요?',o:['수입 줄지 않는 주 5일제 (대체배송비 회사 부담)','지금 근무 유지, 수수료 인상이 먼저','원할 때 쉬는 자율 휴무 + 대체기사 확보','잘 모르겠다']},
+    {id:'q11',type:'one',t:'협상이 막히면 어디까지 함께하겠습니까?',o:['파업 등 쟁의행위까지 함께','집회·선전전까지','서명·설문까지','결과만 알려 주면 된다']},
+    {id:'q12',type:'one',t:'잠정합의안은 어떻게 결정해야 하나요?',o:['조합원 전체 찬반투표','대의원·간부회의에서 결정','지회장에게 맡긴다']},
+    {id:'q13',type:'multi',max:3,t:'2027년 지회가 꼭 해야 할 일',h:'3개까지 고르세요.',o:['단체협약 이행점검','정산 오류 확인 창구','분류·상하차 환경 개선','휴무 대체인력 확보','법률·노무 상담','조합원 교육','비조합원 가입 확대','친목·체육 행사','지회 소식 정기 공유']},
+    {id:'q14',type:'one',t:'조합원 모임은 언제가 좋나요?',o:['평일 배송 끝난 저녁','일요일 낮','온라인(카톡·줌)','현장 휴게실에서 짧게']},
+    {id:'q15',type:'one',t:'2027년 나는 지회에서',o:['간부·대의원으로 함께하겠다','집회·행사에 참여하겠다','설문·서명으로 참여하겠다','지켜보겠다']},
+    {id:'q16',type:'text',t:'수수료 협상이나 지회에 하고 싶은 말',h:'자유롭게 적어 주세요. (선택)'}
+  ];
+  var f=document.getElementById('f');
+  function $(id){return document.getElementById(id)}
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+  var num=0;
+  QS.forEach(function(q){
+    if(PARTS[q.id]){var p=el('h2','part'+(q.id==='q7'?' key':''),PARTS[q.id][0]);if(PARTS[q.id][1])p.appendChild(el('small',null,PARTS[q.id][1]));f.appendChild(p)}
+    num++;
+    var fs=el('fieldset');fs.id='fs-'+q.id;
+    var lg=el('legend');lg.appendChild(el('span','n','Q'+num));lg.appendChild(document.createTextNode(q.t));
+    if(q.req)lg.appendChild(el('em',null,'· 필수'));
+    fs.appendChild(lg);
+    if(q.h)fs.appendChild(el('p','help',q.h));
+    if(q.type==='text'){var ta=el('textarea');ta.name=q.id;ta.maxLength=300;ta.placeholder='예: 급지 기준부터 공개해야 합니다';fs.appendChild(ta)}
+    else{var box=el('div','opts');q.o.forEach(function(o,i){var lb=el('label');var inp=document.createElement('input');inp.type=q.type==='one'?'radio':'checkbox';inp.name=q.id;inp.value=i;lb.appendChild(inp);lb.appendChild(el('span',null,o));box.appendChild(lb)});fs.appendChild(box)}
+    f.appendChild(fs);
+  });
+  var CHOICE=QS.filter(function(q){return q.type!=='text'});
+  function answers(){
+    var a={};
+    QS.forEach(function(q){
+      if(q.type==='text'){var v=f.elements[q.id].value.trim();if(v)a[q.id]=v;return}
+      var c=[].slice.call(f.querySelectorAll('input[name="'+q.id+'"]:checked')).map(function(x){return +x.value});
+      if(!c.length)return;
+      a[q.id]=q.type==='one'?c[0]:c;
+    });
+    return a;
+  }
+  function progress(){var a=answers(),n=CHOICE.filter(function(q){return a[q.id]!==undefined}).length;$('cnt').textContent=n+'/'+CHOICE.length;$('bar').style.width=(n/CHOICE.length*100)+'%'}
+  f.addEventListener('change',function(e){
+    var q=QS.filter(function(x){return x.id===e.target.name})[0];
+    if(q&&q.type==='multi'){var on=f.querySelectorAll('input[name="'+q.id+'"]:checked');if(on.length>q.max){e.target.checked=false;$('err').textContent='Q'+(QS.indexOf(q)+1)+'은 '+q.max+'개까지 고를 수 있어요.'}else $('err').textContent=''}
+    if(q)$('fs-'+q.id).classList.remove('miss');
+    progress();
+  });
+  function encode(a,id){
+    var s='';
+    CHOICE.forEach(function(q){
+      if(q.type==='one')s+=a[q.id]===undefined?'_':a[q.id].toString(36);
+      else{var m=0;(a[q.id]||[]).forEach(function(i){m|=1<<i});var t=m.toString(36);s+=(t.length<2?'0'+t:t)}
+    });
+    var code='LTGJ3-'+id+'-'+s;
+    if(a.q16)code+='-'+a.q16.replace(/[\r\n]+/g,' ');
+    return code;
+  }
+  function rid(){var s='';var c='abcdefghijklmnopqrstuvwxyz0123456789';for(var i=0;i<6;i++)s+=c[Math.floor(Math.random()*36)];return s}
+  var myId=null;try{var old=JSON.parse(localStorage.getItem('ltgj3-mine')||'null');if(old&&old.id)myId=old.id}catch(e){}
+  if(!myId)myId=rid();
+  $('submit').addEventListener('click',function(){
+    var a=answers(),miss=QS.filter(function(q){return q.req&&a[q.id]===undefined});
+    QS.forEach(function(q){$('fs-'+q.id).classList.toggle('miss',miss.indexOf(q)>=0)});
+    if(miss.length){$('err').textContent='필수 문항 '+miss.map(function(q){return 'Q'+(QS.indexOf(q)+1)}).join(', ')+'에 답해 주세요.';$('fs-'+miss[0].id).scrollIntoView({behavior:'smooth',block:'start'});return}
+    $('err').textContent='';
+    var code=encode(a,myId);
+    $('code').textContent=code;
+    $('sms').href='sms:'+TEL+'?&body='+encodeURIComponent('[2027 조합원 설문 응답]\n'+code);
+    try{localStorage.setItem('ltgj3-mine',JSON.stringify({id:myId,t:Date.now(),a:a}))}catch(e){}
+    $('done').classList.add('show');$('submit').textContent='답을 고쳤다면 다시 눌러 새 코드 받기';
+    $('done').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  $('copy').addEventListener('click',function(){
+    var b=this,txt=$('code').textContent;
+    function sel(){var r=document.createRange();r.selectNodeContents($('code'));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='코드를 길게 눌러 복사하세요'}
+    try{navigator.clipboard.writeText(txt).then(function(){b.textContent='✅ 복사됐습니다. 카톡에 붙여넣어 보내 주세요'},sel)}catch(e){sel()}
+  });
+  var now=new Date(),d=Math.ceil((DEADLINE-now)/864e5);
+  $('due').textContent=now>DEADLINE?'설문 기간이 끝났습니다 · 그래도 보내 주시면 참고합니다':(d<=1?'오늘 마감 (12월 18일)':'마감 D-'+d+' · 12월 18일(금)까지');
+  progress();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>2026 택배사 종합평가</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{font-family:'Noto Sans KR','Noto Sans CJK KR',sans-serif;font-size:16px;line-height:1.7;color:#1b1b1b;margin:0;background:#f4f1ea}
+.page{word-break:keep-all;max-width:780px;margin:0 auto;background:#fff;padding:0 18px 30px;min-height:100vh}
+.back{display:inline-block;margin:14px 0;color:#1d2f4f;font-weight:700;text-decoration:none;background:#e9edf3;padding:7px 14px;border-radius:20px;font-size:14px}
+.top{background:#1d2f4f;color:#fff;padding:16px 20px 14px;border-left:10px solid #e02a2a}
+.top .k{font-size:13px;letter-spacing:.1em;opacity:.85}
+.top h1{margin:4px 0 2px;font-size:26px;line-height:1.3}
+.top .s{font-size:14px;opacity:.9}
+h2{font-size:20px;color:#1d2f4f;border-bottom:2.5px solid #e02a2a;padding-bottom:3px;margin:26px 0 10px}
+h3{font-size:17px;margin:14px 0 5px;color:#b31d1d}
+p{margin:0 0 10px}
+ul{margin:4px 0 8px;padding-left:22px}
+li{margin:3px 0}
+.dl{display:block;text-align:center;background:#e02a2a;color:#fff;font-weight:700;text-decoration:none;padding:12px;border-radius:6px;margin:14px 0;font-size:16px}
+.box{border:2px solid #e02a2a;background:#fff4f4;padding:12px 14px;margin:12px 0}
+.box .big{font-size:17px;font-weight:900;margin-bottom:6px}
+.tw{overflow-x:auto;margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{border:1px solid #b9c0cc;padding:7px 8px;vertical-align:top;text-align:left}
+thead th{background:#1d2f4f;color:#fff;white-space:nowrap}
+td.c{text-align:center;white-space:nowrap}
+tr.hl td{background:#fff4f4}
+.g{display:inline-block;font-weight:900;font-size:13px;padding:2px 9px;border-radius:4px;white-space:nowrap}
+.g1{background:#dcefe0;color:#1d6b35}.g2{background:#eef0d9;color:#5c641c}.g3{background:#fbe6cf;color:#8a4a0a}.g4{background:#f6d3d0;color:#9a1d15}.g0{background:#e9e9e9;color:#555}
+.card{border:1px solid #b9c0cc;border-left:6px solid #1d2f4f;padding:12px 14px;margin:12px 0}
+.card.lotte{border-left-color:#e02a2a;border-width:2px 2px 2px 6px;border-color:#e02a2a}
+.card .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.card .nm{font-size:19px;font-weight:900}
+.subs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.subs span{font-size:13px;background:#f3f4f7;border-radius:4px;padding:3px 8px}
+.lbl{font-weight:900;font-size:14px;margin-top:6px}
+.lbl.good{color:#1d6b35}.lbl.bad{color:#b31d1d}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}
+.st{border:1px solid #b9c0cc;border-top:4px solid #e02a2a;padding:10px 12px}
+.st b{display:block;font-size:26px;color:#e02a2a;line-height:1.1}
+.st span{font-size:14px;color:#444}
+.bars .r{display:grid;grid-template-columns:88px 1fr 54px;gap:8px;align-items:center;margin:6px 0;font-size:14px}
+.bars .tr{background:#eceae4;height:16px}.bars .tr i{display:block;height:100%;background:#8b8f96}
+.bars .r.red .tr i{background:#e02a2a}.bars .r.red{font-weight:900}
+.bars .v{text-align:right;font-weight:700}
+.verdict{background:#1d2f4f;color:#fff;padding:12px 16px;margin:14px 0}
+.verdict b{color:#ffd0d0}
+.dm{counter-reset:d;list-style:none;padding:0}
+.dm li{counter-increment:d;position:relative;padding:8px 0 8px 38px;border-bottom:1px solid #e3e0da;margin:0}
+.dm li::before{content:counter(d);position:absolute;left:0;top:8px;width:26px;height:26px;border-radius:50%;background:#e02a2a;color:#fff;font-weight:700;text-align:center;line-height:26px;font-size:14px}
+.note{font-size:13px;color:#555;margin-top:6px}
+.src{font-size:13px;color:#444;padding-left:20px}
+.src li{margin:3px 0;overflow-wrap:anywhere}
+.src a{color:#1d2f4f}
+.contact{background:#1d2f4f;color:#fff;padding:12px 16px;margin-top:18px}
+.contact b{color:#ffb3b3}
+@media (max-width:560px){.top h1{font-size:22px}table{font-size:13px}th,td{padding:5px 6px}.st b{font-size:22px}}
+</style></head><body>
+<div class="page">
+<a class="back" href="index.html">← 지회 홈페이지</a>
+
+<div class="top">
+  <div class="k">2026 연말 결산</div>
+  <h1>2026년 택배사 종합평가와<br>'투자 없는 주 7일 배송' 평가</h1>
+  <div class="s">택배 노동자의 눈으로 본 한 해 · 광주 롯데택배지회 · 2026년 12월 4일</div>
+</div>
+
+<a class="dl" href="evaluation-2026.pdf" download>⬇ 보고서 PDF 내려받기 (7쪽 · 인쇄용)</a>
+
+<h2>1. 한눈에 보는 결론</h2>
+<div class="box">
+  <div class="big">택배사들은 올해 '주 7일 배송'으로 소비자 서비스를 넓혔지만, 그 비용은 대부분 기사에게 넘겼습니다.</div>
+  <p>주 7일 배송 영업점 기사 56.6%가 "쉬는 날 대신 배송해 줄 인력이 없다"고 답했고, 대체인력이 없을 때 휴무 물량은 85.4%가 주변 기사끼리 나눠서 처리했습니다. 하루 배송시간은 한진 167분, CJ대한통운 127.5분, 롯데 97.5분이 늘었습니다.</p>
+  <p style="margin:0">가장 늦게, 가장 적은 투자로 주 7일 배송에 뛰어든 곳이 롯데글로벌로지스입니다. 대체인력 충원율(25.0%)과 휴무 실질 보장률(36.3%)이 조사 대상 5개사 중 가장 낮았고, 업무환경 만족도(56.1%)도 6개사 중 최하위였습니다. 택배 부문 상반기 영업이익은 5억 원으로 93.5% 줄었습니다. <b>투자 없이 밀어붙인 주 7일 배송은 기사도, 회사도 지치게 만들었습니다.</b></p>
+</div>
+
+<div class="tw"><table>
+  <thead><tr><th>택배사</th><th>종합</th><th>한 줄 평</th></tr></thead>
+  <tbody>
+    <tr><td><b>CJ대한통운</b></td><td class="c"><span class="g g2">보통</span></td><td>투자는 했지만 단가 인하 경쟁을 주도하고, 휴무 보장은 절반 수준</td></tr>
+    <tr><td><b>한진</b></td><td class="c"><span class="g g3">미흡</span></td><td>배송시간 증가 폭 최대, 격주 주6일 미만 근무 5.6%</td></tr>
+    <tr class="hl"><td><b>롯데글로벌로지스</b></td><td class="c"><span class="g g4">매우 미흡</span></td><td>투자 없는 주 7일 배송, 초저단가·급지 삭감 시도. 원청 교섭은 노조 투쟁으로 열림</td></tr>
+    <tr><td><b>쿠팡CLS</b></td><td class="c"><span class="g g3">미흡</span></td><td>휴무 인력은 가장 잘 갖췄지만 야간 과로사와 사회적 대화 번복</td></tr>
+    <tr><td><b>로젠</b></td><td class="c"><span class="g g0">평가 보류</span></td><td>주 7일 배송 미시행, 원청 교섭 상견례는 진행</td></tr>
+  </tbody>
+</table></div>
+<p class="note">등급: 우수 · 보통 · 미흡 · 매우 미흡. 공개 보도·조사 자료(2026년 12월 3일까지)를 바탕으로 한 지회의 평가입니다. 자료가 부족한 항목은 평가하지 않았습니다.</p>
+
+<h2>2. 2026년 택배업계 다섯 가지 흐름</h2>
+<h3>① 주 7일 배송이 업계 표준이 됐다</h3>
+<p>CJ대한통운(2025년 1월), 한진(2025년 5월)에 이어 롯데글로벌로지스가 2026년 1월 4일 주 7일 배송을 시작했습니다. 한국노동경제학회 조사(2026년 4~6월, 기사 755명)에서 56.2%가 주 7일 배송 영업점에서 일한다고 답했습니다.</p>
+<h3>② 물량은 늘었는데 단가와 이익은 줄었다</h3>
+<p>CJ대한통운은 점유율이 8월 48%로 올랐지만 평균 택배 단가는 10개 분기 연속 떨어졌고, 3분기 택배 부문 영업이익은 380억 원으로 39.5% 줄었습니다. 한진 택배 부문은 상반기 20억 원 영업손실, 롯데 택배 부문은 상반기 영업이익 5억 원(-93.5%)이었습니다. 단가를 깎아 물량을 뺏는 경쟁의 부담은 결국 수수료와 노동시간으로 내려옵니다.</p>
+<h3>③ 노란봉투법 시행, 원청 교섭의 문이 열렸다</h3>
+<p>개정 노조법이 3월 10일 시행되자 택배노조는 같은 날 원청 교섭을 요구했습니다. 7월 말까지 상견례를 연 곳은 롯데(7월 10일)와 로젠(7월 13일)뿐이었습니다. 롯데는 신급지체계(12개→15개 급지) 개편과 수수료 삭감 시도로 '노란봉투법 시대 첫 원청 교섭 시험대'가 됐고, 4월 본사 집회와 5월 본사 농성을 거쳐 교섭이 시작됐습니다. 10월 1일에는 원청과 기본합의서를 타결했습니다.</p>
+<h3>④ 과로 문제는 사회적 대화에서 국회로 넘어갔다</h3>
+<p>택배 사회적 대화기구는 야간배송 시간 상한을 두고 4월 7일 이후 멈췄습니다. 이후 생활물류서비스산업발전법 개정안이 발의돼 11월 19일 국토교통위원회 검토보고가 나왔습니다. 박홍배 의원안은 야간작업을 주 최대 48시간·월 12회로 제한하고 할증보수를 의무화하는 내용입니다.</p>
+<h3>⑤ 죽음과 산재는 줄지 않았다</h3>
+<p>택배업 산재 승인은 2021년 561건에서 2025년 1,516건으로 약 2.7배 늘었습니다. 올해 1월에는 쿠팡CLS 새벽배송 기사가 배송 중 쓰러져 2월 숨졌습니다.</p>
+
+<h2>3. 택배사별 평가</h2>
+
+<div class="card">
+  <div class="hd"><span class="nm">CJ대한통운</span><span class="g g2">종합 보통</span></div>
+  <div class="subs"><span>수수료·단가 <b>미흡</b></span><span>휴무·과로 <b>미흡</b></span><span>투자·인력 <b>보통</b></span><span>교섭 <b>미흡</b></span></div>
+  <div class="lbl good">잘한 점</div>
+  <ul><li>대형 허브 6곳, 하루 약 920만 박스 처리. 2025년 택배 설비투자 4,000억 원 이상(증권가 추정)</li><li>2025년 7월 단체협약에 '주 5일 근무제 단계적 확대'를 담음</li></ul>
+  <div class="lbl bad">문제점</div>
+  <ul><li>평균 단가 10개 분기 연속 하락, 단가 인하 경쟁 주도</li><li>대체인력 충원율 39.2%, 휴무 실질 보장 48.4%, 배송시간 하루 127.5분 증가</li><li>주 5일제를 대규모 충원 없이 순환 휴무로 풀려 해 부담이 기사에게 돌아갈 우려</li><li>원청 교섭: 7월 말까지 상견례도 열리지 않음</li></ul>
+</div>
+
+<div class="card">
+  <div class="hd"><span class="nm">한진</span><span class="g g3">종합 미흡</span></div>
+  <div class="subs"><span>수수료·단가 <b>자료 부족</b></span><span>휴무·과로 <b>매우 미흡</b></span><span>투자·인력 <b>미흡</b></span><span>교섭 <b>미흡</b></span></div>
+  <div class="lbl good">잘한 점</div>
+  <ul><li>2024년 대전 허브 가동(하루 120만 박스)</li><li>노동절 배송 할증 40%로 3사 중 가장 높음</li></ul>
+  <div class="lbl bad">문제점</div>
+  <ul><li>주 7일 배송 뒤 하루 배송시간 167분 증가, 조사 대상 중 최대</li><li>격주 기준 주 6일 미만 근무 5.6%로 최저, 대체인력 충원율 26.1%</li><li>3분기 회사 전체 매출은 역대 최대(8,898억 원)였지만 택배 부문은 상반기 영업손실</li><li>원청 교섭: 7월 말까지 상견례도 열리지 않음</li></ul>
+</div>
+
+<div class="card lotte">
+  <div class="hd"><span class="nm">롯데글로벌로지스</span><span class="g g4">종합 매우 미흡</span></div>
+  <div class="subs"><span>수수료·단가 <b>매우 미흡</b></span><span>휴무·과로 <b>매우 미흡</b></span><span>투자·인력 <b>매우 미흡</b></span><span>교섭 <b>보통</b></span></div>
+  <div class="lbl good">잘한 점</div>
+  <ul><li>노조 투쟁 끝에 업계 처음으로 원청 교섭 시작(7월 10일 상견례), 10월 1일 기본합의서 타결</li><li>편의점 4사 중 3사(CU·세븐일레븐·이마트24) 물량 확보</li></ul>
+  <div class="lbl bad">문제점</div>
+  <ul><li>허브 1곳(진천), 터미널 20곳으로 주 7일 배송 시작. 대체인력 충원율 25.0%, 휴무 실질 보장 36.3%로 모두 최하위</li><li>CU 반값택배 건당 기사 수수료 150원. 반발이 커지자 1월 평일 300원·휴일 390원 인상안이 나옴</li><li>신급지체계로 최저 수수료 820원→800원, 급지별 5~55원 삭감 검토. 노조 추산 기사 1인당 월 5만~20만 원 감소</li><li>업무환경 만족도 56.1%로 6개사 최하위</li></ul>
+</div>
+
+<div class="card">
+  <div class="hd"><span class="nm">쿠팡CLS</span><span class="g g3">종합 미흡</span></div>
+  <div class="subs"><span>수수료·단가 <b>자료 부족</b></span><span>휴무·과로 <b>미흡</b></span><span>투자·인력 <b>우수</b></span><span>교섭 <b>매우 미흡</b></span></div>
+  <div class="lbl good">잘한 점</div>
+  <ul><li>대체인력 충원율 85.9%, 휴무 실질 보장 98.7%로 가장 높음</li><li>주 7일 배송 뒤 배송시간이 오히려 16.7분 줄어듦</li></ul>
+  <div class="lbl bad">문제점</div>
+  <ul><li>1월 새벽배송 기사가 쓰러져 2월 사망, 노동시간 자료 공개 요구에 응하지 않음</li><li>사회적 대화에서 야간 주 46시간 상한에 합의하지 않고 주 50시간 고수, 중간 합의문 입장 번복(노조 주장)</li><li>사회보험료 분담에 난색</li></ul>
+</div>
+
+<div class="card">
+  <div class="hd"><span class="nm">로젠</span><span class="g g0">평가 보류</span></div>
+  <p style="margin:6px 0 0">주 7일 배송을 하지 않아 휴무·대체인력 비교에서 빠졌습니다. 노동절에는 대체휴무를 토요일로 지정했고, 7월 13일 택배노조와 원청 교섭 상견례를 했습니다. 수수료·실적 자료가 부족해 종합 등급은 매기지 않았습니다.</p>
+</div>
+
+<h2>4. '투자 없는 주 7일 배송' 평가</h2>
+<p>주 7일 배송은 그 자체로 나쁜 제도가 아닙니다. 쉬는 날 대신 배송할 인력이 충분하면 기사는 오히려 덜 일할 수 있습니다. 문제는 <b>사람과 설비에 투자하지 않고 기존 기사끼리 휴무를 돌려 막는 방식</b>입니다.</p>
+<div class="stats">
+  <div class="st"><b>56.6%</b><span>주 7일 영업점 기사 중 "휴무 때 대체인력 없다"</span></div>
+  <div class="st"><b>85.4%</b><span>대체인력 없을 때 휴무 물량을 주변 기사끼리 나눔</span></div>
+  <div class="st"><b>77.4%</b><span>배송환경이 바뀌었다는 기사 중 "나빠졌다"</span></div>
+  <div class="st"><b>63.8%</b><span>악화 원인 1위: 휴무 사용의 어려움</span></div>
+</div>
+
+<h3>대체인력이 있으면 쉴 수 있고, 없으면 못 쉰다</h3>
+<p class="note" style="margin-top:0">휴무 실질 보장률 (한국노동경제학회, 2026년 4~6월 조사)</p>
+<div class="bars">
+  <div class="r"><span>쿠팡CLS</span><span class="tr"><i style="width:98.7%"></i></span><span class="v">98.7%</span></div>
+  <div class="r"><span>컬리</span><span class="tr"><i style="width:73.7%"></i></span><span class="v">73.7%</span></div>
+  <div class="r"><span>CJ대한통운</span><span class="tr"><i style="width:48.4%"></i></span><span class="v">48.4%</span></div>
+  <div class="r"><span>한진</span><span class="tr"><i style="width:47.7%"></i></span><span class="v">47.7%</span></div>
+  <div class="r red"><span>롯데</span><span class="tr"><i style="width:36.3%"></i></span><span class="v">36.3%</span></div>
+</div>
+
+<div class="tw"><table>
+  <thead><tr><th>택배사</th><th>대체인력 충원율</th><th>휴무 실질 보장</th><th>격주 주6일 미만</th><th>하루 배송시간</th></tr></thead>
+  <tbody>
+    <tr><td>쿠팡CLS</td><td class="c">85.9%</td><td class="c">98.7%</td><td class="c">77.1%</td><td class="c">-16.7분</td></tr>
+    <tr><td>컬리넥스트마일</td><td class="c">57.9%</td><td class="c">73.7%</td><td class="c">16.9%</td><td class="c">-25.3분</td></tr>
+    <tr><td>CJ대한통운</td><td class="c">39.2%</td><td class="c">48.4%</td><td class="c">24.7%</td><td class="c">+127.5분</td></tr>
+    <tr><td>한진</td><td class="c">26.1%</td><td class="c">47.7%</td><td class="c">5.6%</td><td class="c">+167분</td></tr>
+    <tr class="hl"><td><b>롯데</b></td><td class="c"><b>25.0%</b></td><td class="c"><b>36.3%</b></td><td class="c">14.0%</td><td class="c">+97.5분</td></tr>
+  </tbody>
+</table></div>
+<p class="note">출처: 한국노동경제학회(연구책임 박영범 한성대 교수), 한국갤럽 면접조사. 배송시간 변화는 주 7일 배송 영업점 기사 424명 분석(11월 13일 발표). 로젠은 주 7일 배송 미시행으로 제외.</p>
+
+<h3>롯데의 주 7일 배송: 무엇에 투자했고, 무엇을 떠넘겼나</h3>
+<div class="tw"><table>
+  <thead><tr><th>항목</th><th>롯데글로벌로지스</th><th>비교 (CJ대한통운)</th></tr></thead>
+  <tbody>
+    <tr><td>허브·터미널</td><td>허브 1곳(진천), 터미널 20곳</td><td>대형 허브 6곳</td></tr>
+    <tr><td>하루 처리 능력</td><td>310만 박스</td><td>약 920만 박스</td></tr>
+    <tr><td>휴무일 대체인력</td><td>충원율 25.0% (최하위)</td><td>39.2%</td></tr>
+    <tr><td>주 5일 근무 약속</td><td>공개된 약속 없음 (노조가 9월 요구안으로 제시)</td><td>2025년 7월 단체협약에 '단계적 확대' 명시</td></tr>
+    <tr><td>휴일 물량 수수료</td><td>CU 반값택배 건당 150원으로 시작 (통상 800~900원)</td><td>—</td></tr>
+    <tr><td>그 뒤 수수료 정책</td><td>신급지체계로 최저 수수료 인하 검토</td><td>단가 10개 분기 연속 하락</td></tr>
+    <tr><td>택배 부문 실적</td><td>상반기 영업이익 5억 원 (-93.5%)</td><td>3분기 영업이익 380억 원 (-39.5%)</td></tr>
+  </tbody>
+</table></div>
+
+<h3>평가</h3>
+<ul>
+  <li><b>비용 전가:</b> 늦게 뛰어든 롯데는 고객사를 잡으려고 초저단가를 택했고, 그 차이를 기사 수수료(150원)로 메웠습니다. 현장 반발이 커지고 나서야 인상안이 나왔습니다.</li>
+  <li><b>휴식권 침해:</b> 휴무를 돌려 막을 인력이 없으니 쉬는 날이 있어도 실제로 쉬지 못합니다(휴무 실질 보장 36.3%).</li>
+  <li><b>회사에도 손해:</b> 주 7일 배송 비용과 단가 경쟁이 겹치면서 택배 부문 이익이 손익분기점 수준으로 떨어졌습니다.</li>
+  <li><b>답은 이미 나와 있다:</b> 대체인력 충원율이 높은 곳일수록 휴무 보장률도 높았습니다. 한국노동경제학회도 "기존 기사끼리 순환휴무로 운영하지 말고 휴무자 배송을 전담할 추가 인력을 둬야 한다"고 결론 내렸습니다.</li>
+</ul>
+<div class="verdict"><b>종합 평가: 롯데의 '투자 없는 주 7일 배송'은 실패한 방식입니다.</b> 소비자 편의는 늘렸지만 그 비용을 기사의 휴식과 수수료로 치렀고, 회사 이익도 지키지 못했습니다.</div>
+
+<h2>5. 우리의 요구와 2027년 과제</h2>
+<h3>주 7일 배송에 대한 요구</h3>
+<ol class="dm">
+  <li><b>휴무일 전담 대체인력 확보</b> — 기사끼리 돌려 막는 순환휴무가 아니라, 원청 책임으로 휴무자 배송을 맡을 인력을 둔다.</li>
+  <li><b>수입 감소 없는 주 5일 근무</b> — 택배안전수수료를 도입해 쉬는 날만큼 줄어드는 수입을 보전한다.</li>
+  <li><b>최저 수수료 900원</b> — 택배노조 롯데본부 요구안(820원→900원)을 관철한다.</li>
+  <li><b>신급지체계 수수료 삭감 철회</b> — 급지 개편을 이유로 한 어떤 삭감도 받아들이지 않는다.</li>
+  <li><b>휴일·편의점 물량 정당한 단가</b> — 150원 같은 초저단가 계약은 다시 없어야 한다.</li>
+  <li><b>집배송 앱 사용료 폐지, 간선차 지연 대책</b> — 기사의 숨은 비용과 대기시간을 없앤다.</li>
+</ol>
+<h3>2027년에 주목할 일</h3>
+<ul>
+  <li><b>생활물류서비스산업발전법 개정안</b>: 국토교통위원회 검토 단계입니다. 야간작업 상한과 택배사의 고용·산재보험료 부담이 핵심이고, 국토교통부는 세부 기준을 하위법령에 맡기자는 입장이라 시행령 단계까지 지켜봐야 합니다.</li>
+  <li><b>원청 교섭 본협상</b>: 기본합의서 다음 단계인 본협상에서 수수료·급지·주 5일제를 실제 의제로 다뤄야 합니다.</li>
+  <li><b>2027년 9월 임금협상</b>: 현 단체협약 마지막 해입니다. 비조합원과 함께하는 협상으로 만들고, 조합원 의견을 모아 요구안에 반영합니다.</li>
+</ul>
+
+<h2>6. 출처</h2>
+<ol class="src">
+  <li><a href="https://economist.co.kr/article/view/ecn202607300057" target="_blank" rel="noopener">이코노미스트, "주7일 배송 택배기사 56.6% '대체인력 없다'" (2026.7.31)</a></li>
+  <li><a href="https://www.eroun.net/news/articleView.html?idxno=95328" target="_blank" rel="noopener">이로운넷, 한국노동경제학회 "주2일 휴무 보장해야" 발표 (2026.11.13)</a></li>
+  <li><a href="https://www.jabon.co.kr/news/articleView.html?idxno=6321" target="_blank" rel="noopener">자본시장뉴스, CJ대한통운 점유율 45.1%·한진·롯데 2분기 실적 (2026.8.25)</a></li>
+  <li><a href="https://biz.heraldcorp.com/article/10908515" target="_blank" rel="noopener">헤럴드경제, CJ대한통운 점유율 50% '규모의 경제' (2026.10.20)</a></li>
+  <li><a href="https://news.mtn.co.kr/article/2026111009465349231" target="_blank" rel="noopener">MTN, CJ대한통운 3분기 영업익 25.3% 감소 (2026.11.10)</a></li>
+  <li><a href="https://ceoscoredaily.com/page/view/2026111214055668857" target="_blank" rel="noopener">CEO스코어데일리, 한진 3분기 매출 8,898억 원 (2026.11.13)</a></li>
+  <li><a href="https://www.shippingnewsnet.com/news/articleView.html?idxno=68621" target="_blank" rel="noopener">쉬핑뉴스넷, "2026년에도 어려운 택배업계" (2026.1.15)</a></li>
+  <li><a href="https://www.econovill.com/news/articleView.html?idxno=725342" target="_blank" rel="noopener">이코노믹리뷰, 롯데글로벌로지스 주7일 배송·편의점 제휴</a></li>
+  <li><a href="https://news.mtn.co.kr/news-detail/2026011216411277148" target="_blank" rel="noopener">MTN, 롯데택배 150원 '초저단가' 반발 (2026.1.12)</a></li>
+  <li><a href="https://news.mtn.co.kr/news-detail/2026011913551966798" target="_blank" rel="noopener">MTN, 롯데 반값택배 수수료 100% 인상안 논의 (2026.1.19)</a></li>
+  <li><a href="https://news.tf.co.kr/read/economy/2329424.htm" target="_blank" rel="noopener">더팩트, 롯데택배 '신급지체계' 갈등 (2026.6.4)</a></li>
+  <li><a href="https://www.laborplus.co.kr/news/articleView.html?idxno=41214" target="_blank" rel="noopener">참여와혁신, 개정 노조법 4개월·교섭 연 택배사 2곳 (2026.7.27)</a></li>
+  <li><a href="https://www.huffingtonpost.kr/article/258982" target="_blank" rel="noopener">허프포스트코리아, 택배노조-롯데글로벌로지스 원청 본교섭 (2026.7.24)</a></li>
+  <li><a href="https://www.businesspost.co.kr/BP?command=article_view&amp;num=447849" target="_blank" rel="noopener">비즈니스포스트, 롯데글로벌로지스 원하청 교섭 (2026.9.22)</a></li>
+  <li><a href="https://www.mt.co.kr/industry/2025/11/05/2025110515195292395" target="_blank" rel="noopener">머니투데이, CJ대한통운 '주7일 배송, 주5일 근무' (2025.11.5)</a></li>
+  <li><a href="https://news.mtn.co.kr/news-detail/2026043014285580051" target="_blank" rel="noopener">MTN, 노동절에도 못 쉬는 택배기사 (2026.4.30)</a></li>
+  <li><a href="https://www.khan.co.kr/article/202607231615001/" target="_blank" rel="noopener">경향신문, 택배 사회적 대화기구 중단 (2026.7.23)</a></li>
+  <li><a href="https://www.newdaily.co.kr/site/data/html/2026/08/05/2026080500149.html" target="_blank" rel="noopener">뉴데일리, 사회적 합의 중단 뒤 입법 전환 (2026.8.5)</a></li>
+  <li><a href="https://www.fnnews.com/news/202611191511478119" target="_blank" rel="noopener">파이낸셜뉴스, 생활물류서비스산업발전법 개정안 국토위 검토 (2026.11.19)</a></li>
+  <li><a href="https://www.ntoday.co.kr/news/articleView.html?idxno=125645" target="_blank" rel="noopener">투데이신문, 쿠팡 새벽배송 노동자 사망 (2026.2.28)</a></li>
+</ol>
+
+<div class="contact">
+<b>의견이나 현장 사례를 알려 주세요</b><br>
+이 평가에 더할 내용이나 우리 영업점 상황을 알려 주시면 다음 보고서에 반영합니다.<br>
+광주 롯데택배지회 지회장 김완 <b>010-2032-1452</b> · a01020321452@gmail.com
+</div>
+<a class="back" href="index.html">← 지회 홈페이지로 돌아가기</a>
+</div>
+</body>
+</html>

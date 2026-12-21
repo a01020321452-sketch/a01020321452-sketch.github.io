@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>롯데택배광주지회 활동.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--red:#e02a2a;--navy:#1d2f4f;--cream:#f6efe2}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0b0f17;color:#fff;font-family:'Noto Sans KR',sans-serif;overflow:hidden}
+#stage{position:fixed;inset:0}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease;overflow:hidden}
+.slide.on{opacity:1}
+.slide .bg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(28px) brightness(.45) saturate(1.1)}
+.slide .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.slide .ph img,.slide .ph video{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.slide.on .ph img{animation:kb 9s ease-out forwards}
+.slide.alt.on .ph img{animation:kb2 9s ease-out forwards}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.07)}}
+@keyframes kb2{from{transform:scale(1.07)}to{transform:scale(1)}}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:70px 6vw 84px;background:linear-gradient(transparent,rgba(0,0,0,.82));pointer-events:none}
+.cap .d{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.12em;background:var(--red);padding:3px 10px;border-radius:2px;margin-bottom:10px}
+.cap .t{font-family:'Noto Serif KR',serif;font-weight:900;font-size:clamp(20px,4.2vw,40px);line-height:1.3;text-shadow:0 2px 12px rgba(0,0,0,.7);opacity:0;transform:translateY(14px);transition:all 1s ease .6s}
+.slide.on .cap .t{opacity:1;transform:none}
+.card{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6vw;background:radial-gradient(ellipse at 50% 40%,#24375c 0%,#0b0f17 75%)}
+.card h2{font-family:'Noto Serif KR',serif;font-size:clamp(28px,6vw,60px);font-weight:900;line-height:1.35}
+.card p{margin-top:18px;font-size:clamp(14px,2.4vw,20px);opacity:.85;line-height:1.7}
+.card .bar{width:60px;height:4px;background:var(--red);margin:22px auto}
+
+/* intro */
+#intro{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:#0b0f17 center/cover;transition:opacity 1.2s ease}
+#intro::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,15,23,.55),rgba(11,15,23,.92))}
+#intro>*{position:relative}
+#intro .kicker{font-size:14px;letter-spacing:.3em;font-weight:700;color:#ffb3b3}
+#intro h1{font-family:'Noto Serif KR',serif;font-weight:900;font-size:clamp(36px,9vw,92px);line-height:1.2;margin:14px 0 6px}
+#intro h1 span{color:var(--red)}
+#intro .sub{font-size:clamp(14px,2.6vw,19px);opacity:.85}
+#intro .songs{margin-top:22px;font-size:14px;opacity:.75;line-height:1.8}
+#play{margin-top:34px;display:inline-flex;align-items:center;gap:12px;background:var(--red);color:#fff;border:0;font:700 19px 'Noto Sans KR';padding:16px 34px;border-radius:40px;cursor:pointer;box-shadow:0 10px 30px rgba(224,42,42,.45)}
+#play:hover{filter:brightness(1.1)}
+#play svg{width:22px;height:22px}
+#intro.gone{opacity:0;pointer-events:none}
+
+/* controls */
+#ctl{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;gap:10px;padding:12px 4vw 16px;font-size:13px}
+#ctl button{background:rgba(255,255,255,.14);border:0;color:#fff;width:40px;height:40px;border-radius:50%;cursor:pointer;display:grid;place-items:center;flex:none}
+#ctl button:hover{background:rgba(255,255,255,.28)}
+#ctl svg{width:18px;height:18px;fill:#fff}
+#song{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.9}
+#song b{color:#ffb3b3;font-weight:700}
+#count{opacity:.75;flex:none}
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--red);z-index:6;width:0;transition:width .3s linear}
+#ttl{position:fixed;top:14px;left:4vw;z-index:11;color:#fff;text-decoration:none;background:rgba(0,0,0,.35);padding:6px 12px;border-radius:20px;font:700 14px 'Noto Sans KR';letter-spacing:.06em;opacity:.8;text-shadow:0 1px 6px #000}
+
+#finale{position:fixed;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6vw;background:radial-gradient(ellipse at 50% 45%,#3a1414 0%,#120a0a 55%,#000 100%);opacity:0;pointer-events:none;transition:opacity 2.5s ease}
+#finale.on{opacity:1;pointer-events:auto}
+#finale .l{font-family:'Noto Serif KR',serif;font-weight:900;font-size:clamp(34px,8.5vw,96px);line-height:1.3;opacity:0;transform:translateY(24px);transition:opacity 1.6s ease,transform 1.6s ease;text-shadow:0 4px 24px rgba(0,0,0,.6)}
+#finale .l2{color:#ff3b3b;margin-top:8px}
+#finale.s1 .l1,#finale.s2 .l2{opacity:1;transform:none}
+#finale .org{margin-top:36px;font-size:clamp(13px,2.2vw,18px);letter-spacing:.08em;opacity:0;transition:opacity 2s ease}
+#finale.s3 .org{opacity:.8}
+#blackout{position:fixed;inset:0;z-index:9;background:#000;opacity:0;pointer-events:none;transition:opacity 4s ease;display:flex;align-items:center;justify-content:center}
+#blackout.on{opacity:1;pointer-events:auto}
+#again{opacity:0;transition:opacity 1.5s ease 4s;background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff;font:700 16px 'Noto Sans KR';padding:12px 28px;border-radius:30px;cursor:pointer}
+#blackout.on #again{opacity:1}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<a id="ttl" href="index.html">← 지회 홈페이지</a>
+<div id="stage"></div>
+
+<div id="ctl">
+  <button id="bPrev" aria-label="이전 사진"><svg viewBox="0 0 24 24"><path d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></svg></button>
+  <button id="bPause" aria-label="일시정지"><svg viewBox="0 0 24 24" id="icoP"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button>
+  <button id="bNext" aria-label="다음 사진"><svg viewBox="0 0 24 24"><path d="M8.6 5.4 10 4l8 8-8 8-1.4-1.4 6.6-6.6z"/></svg></button>
+  <div id="song"></div>
+  <div id="count"></div>
+</div>
+
+<div id="intro">
+  <div class="kicker">전국택배노동조합 광전지부</div>
+  <h1>롯데택배광주지회<br>활동<span>.</span></h1>
+  <div class="sub">2025년 겨울부터 2026년 겨울까지, 함께 걸어온 길</div>
+  <div class="songs">♪ 빛고을 새벽을 싣고</div>
+  <button id="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4v16l13-8z"/></svg>사진첩 보기</button>
+</div>
+
+<div id="finale">
+  <div class="l l1">흩어지면 노예되고</div>
+  <div class="l l2">뭉치면 주인된다!</div>
+  <div class="org">전국택배노동조합 광전지부 · 광주 롯데택배지회</div>
+</div>
+<div id="blackout"><button id="again">처음부터 다시 보기</button></div>
+
+<audio id="a1" src="album/media/song1.mp3" preload="auto"></audio>
+
+<script>
+const SLIDES=[
+ {card:1,h:'롯데택배광주지회 활동.',p:'새벽을 여는 사람들<br>그 곁을 지켜온 우리의 기록'},
+ {img:'p01',d:'2025.12',t:'조합원 간담회'},
+ {img:'p02',d:'2025.12',t:'머리를 맞댄 겨울 아침'},
+ {img:'p03',d:'2026.01',t:'단체협약 주요내용 설명회'},
+ {img:'p04',d:'2026.03',t:'새벽, 현장에서 울린 목소리'},
+ {img:'p05',d:'2026.03',t:'"신급지 거부한다! 성실교섭 시작해라!"'},
+ {img:'p06',d:'2026.03',t:'신급지체계 반대 현장 집회'},
+ {img:'p07',d:'2026.03',t:'배송수수료 삭감, 반대한다!'},
+ {img:'p08',d:'2026.03',t:'한 줄로 선 우리의 결의'},
+ {img:'p09',d:'2026.03',t:'함께 외친 그날 아침'},
+ {img:'p10',d:'2026.04',t:'빗속의 서울 상경 투쟁'},
+ {vid:'clip',d:'2026.05',t:'서울 집회 현장'},
+ {img:'p11',d:'2026.05',t:'전국 지회 깃발 아래 하나 되어'},
+ {img:'p12',d:'2026.05',t:'오늘도 쉬지 않는 분류 현장'},
+ {img:'p13',d:'2026',t:'국회 앞에서'},
+ {img:'p14',d:'2026',t:'배우고 토론하는 조합원'},
+ {img:'p15',d:'2026.08',t:'이동노동자 폭염대응 안전용품 지원'},
+ {img:'p16',d:'2026.08',t:'출근길에 만난 무지개'},
+ {img:'p17',d:'2026.10',t:'쿠팡 광주1캠프 앞 연대'},
+ {img:'p18',d:'2026.11',t:'함께라서 힘이 납니다'},
+ {img:'p19',d:'2026.11',t:'현장 간담회'},
+ {img:'p20',d:'2026.12',t:'제3기 간부회의'},
+ {img:'p21',d:'2026.12',t:'2027년 협상 로드맵을 함께 그리다'},
+ {img:'p22',d:'2026.12',t:'제3기, 다시 함께 출발합니다'}
+];
+const SONGS=['빛고을 새벽을 싣고'];
+const stage=document.getElementById('stage');
+const els=SLIDES.map((s,i)=>{
+  const el=document.createElement('div');el.className='slide'+(i%2?' alt':'');
+  if(s.card){el.innerHTML=`<div class="card"><h2>${s.h}</h2><div class="bar"></div><p>${s.p}</p></div>`;}
+  else if(s.vid){el.innerHTML=`<div class="bg" style="background-image:url(album/img/p11.jpg)"></div><div class="ph"><video src="album/media/${s.vid}.mp4" muted playsinline preload="auto"></video></div><div class="cap"><div class="d">${s.d}</div><div class="t">${s.t}</div></div>`;}
+  else{el.innerHTML=`<div class="bg" style="background-image:url(album/img/${s.img}.jpg)"></div><div class="ph"><img src="album/img/${s.img}.jpg" alt="${s.t}" loading="${i<4?'eager':'lazy'}"></div><div class="cap"><div class="d">${s.d}</div><div class="t">${s.t}</div></div>`;}
+  stage.appendChild(el);return el;
+});
+document.getElementById('intro').style.backgroundImage='url(album/img/p08.jpg)';
+
+let cur=-1,timer=null,paused=false,song=0,PHOTO_MS=7700;
+const A=[document.getElementById('a1')];
+const songEl=document.getElementById('song'),countEl=document.getElementById('count'),prog=document.getElementById('prog');
+
+function show(i){
+  if(i>=SLIDES.length){return;}
+  if(cur>=0){els[cur].classList.remove('on');const v=els[cur].querySelector('video');if(v)v.pause();}
+  cur=(i+SLIDES.length)%SLIDES.length;
+  const el=els[cur];
+  // restart animations
+  el.querySelectorAll('img').forEach(im=>{im.style.animation='none';void im.offsetWidth;im.style.animation='';});
+  el.classList.add('on');
+  countEl.textContent=`${cur+1} / ${SLIDES.length}`;
+  prog.style.width=((cur+1)/SLIDES.length*100)+'%';
+  schedule();
+}
+function schedule(){
+  clearTimeout(timer);if(paused||finaleOn)return;
+  const v=els[cur].querySelector('video');
+  if(v){v.currentTime=0;v.play().catch(()=>{});v.onended=()=>{if(!paused&&!finaleOn)show(cur+1)};timer=setTimeout(()=>show(cur+1),(v.duration||14)*1000+800);}
+  else timer=setTimeout(()=>show(cur+1),SLIDES[cur].card?6000:PHOTO_MS);
+}
+// ---- music: one song -> fade out & finale ----
+let ctx=null,gain=null,finaleOn=false;
+const FINALE_LEAD=16;   // seconds before the song ends: slogan appears
+const FADE_SEC=9;       // last seconds: volume fades to silence
+function initAudio(){
+  try{
+    ctx=new (window.AudioContext||window.webkitAudioContext)();
+    gain=ctx.createGain();gain.connect(ctx.destination);
+    A.forEach(a=>ctx.createMediaElementSource(a).connect(gain));
+  }catch(e){ctx=null;gain=null;}
+}
+function setVol(v){v=Math.max(0,Math.min(1,v));if(gain)gain.gain.value=v;else A.forEach(a=>{try{a.volume=v}catch(e){}});}
+function playSong(n){
+  A[0].pause();song=0;const a=A[0];a.currentTime=0;setVol(1);
+  a.play().catch(()=>{});
+  songEl.innerHTML=`♪ <b>${SONGS[0]}</b>`;
+}
+// fit one pass of the photos to the song length
+function fitTiming(){
+  const d=A[0].duration;if(!d)return;
+  const nPhotos=SLIDES.filter(x=>x.img).length;
+  const fixed=6+14; // opening card + video clip (seconds)
+  PHOTO_MS=Math.max(5000,(d-FINALE_LEAD-fixed)/nPhotos*1000);
+}
+A[0].addEventListener('loadedmetadata',fitTiming);
+A[0].addEventListener('timeupdate',()=>{
+  const a=A[0];if(!a.duration)return;
+  const left=a.duration-a.currentTime;
+  if(left<=FINALE_LEAD&&!finaleOn)startFinale();
+  if(left<=FADE_SEC)setVol(left/FADE_SEC);
+});
+A[0].addEventListener('ended',endAll);
+function startFinale(){
+  finaleOn=true;clearTimeout(timer);
+  const v=els[cur]&&els[cur].querySelector('video');if(v)v.pause();
+  const f=document.getElementById('finale');
+  f.classList.add('on');
+  setTimeout(()=>f.classList.add('s1'),1500);
+  setTimeout(()=>f.classList.add('s2'),4000);
+  setTimeout(()=>f.classList.add('s3'),6500);
+  document.getElementById('ctl').style.opacity='0';
+}
+function endAll(){
+  if(!finaleOn)startFinale();
+  setTimeout(()=>document.getElementById('blackout').classList.add('on'),finaleOn?1500:8000);
+}
+document.getElementById('again').onclick=()=>{
+  finaleOn=false;
+  const f=document.getElementById('finale');f.className='';
+  document.getElementById('blackout').classList.remove('on');
+  document.getElementById('ctl').style.opacity='';
+  if(ctx&&ctx.state==='suspended')ctx.resume();
+  paused=false;playSong(0);show(0);
+};
+
+document.getElementById('play').onclick=()=>{
+  initAudio();fitTiming();playSong(0);
+  document.getElementById('intro').classList.add('gone');
+  show(0);
+};
+document.getElementById('bNext').onclick=()=>show(cur+1);
+document.getElementById('bPrev').onclick=()=>show(cur-1);
+const bP=document.getElementById('bPause');
+bP.onclick=()=>{
+  paused=!paused;
+  const v=els[cur].querySelector('video');
+  if(paused){clearTimeout(timer);A[song].pause();if(v)v.pause();
+    bP.innerHTML='<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>';bP.setAttribute('aria-label','재생');}
+  else{A[song].play().catch(()=>{});schedule();
+    bP.innerHTML='<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>';bP.setAttribute('aria-label','일시정지');}
+};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1);if(e.key===' '){e.preventDefault();bP.click();}});
+// swipe
+let sx=null;stage.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+stage.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1));sx=null;});
+</script>
+</body>
+</html>
