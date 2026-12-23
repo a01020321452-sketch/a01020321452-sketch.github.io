@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://a01020321452-sketch.github.io/sitemap.xml
